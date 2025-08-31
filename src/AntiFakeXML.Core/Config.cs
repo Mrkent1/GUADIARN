@@ -37,6 +37,9 @@ public class AppConfig
         var adminIdsStr = Environment.GetEnvironmentVariable("ADMIN_IDS") ?? "";
         AdminIds = adminIdsStr.Split(',', StringSplitOptions.RemoveEmptyEntries);
         
+        // Load app config từ file
+        LoadAppConfigFromFile();
+        
         // Nếu không có environment variables, load từ config file
         if (string.IsNullOrEmpty(TelegramBotToken) || string.IsNullOrEmpty(TelegramChatId))
         {
@@ -44,6 +47,79 @@ public class AppConfig
         }
     }
     
+    private void LoadAppConfigFromFile()
+    {
+        try
+        {
+            var configPath = Path.Combine(Environment.CurrentDirectory, "config", "app_config.env");
+            if (File.Exists(configPath))
+            {
+                var lines = File.ReadAllLines(configPath);
+                foreach (var line in lines)
+                {
+                    if (string.IsNullOrWhiteSpace(line) || line.StartsWith("#"))
+                        continue;
+                        
+                    var parts = line.Split('=', 2);
+                    if (parts.Length == 2)
+                    {
+                        var key = parts[0].Trim();
+                        var value = parts[1].Trim();
+                        
+                        switch (key)
+                        {
+                            case "MASTER_SYNC_FOLDER":
+                                MasterSyncFolder = value;
+                                break;
+                            case "MANIFEST_PATH":
+                                ManifestPath = value;
+                                break;
+                            case "LOG_DIR":
+                                LogDir = value;
+                                break;
+                            case "SYNCTHING_PATH":
+                                SyncthingPath = value;
+                                break;
+                            case "SYNCTHING_CONFIG_PATH":
+                                SyncthingConfigPath = value;
+                                break;
+                            case "SYNCTHING_BASE_URL":
+                                SyncthingBaseUrl = value;
+                                break;
+                            case "SYNCTHING_WEBGUI_PORT":
+                                if (int.TryParse(value, out int port))
+                                    SyncthingWebGUIPort = port;
+                                break;
+                            case "SYNCTHING_WEBGUI_USER":
+                                SyncthingWebGUIUser = value;
+                                break;
+                            case "SYNCTHING_WEBGUI_PASSWORD":
+                                SyncthingWebGUIPassword = value;
+                                break;
+                            case "INITIAL_FULL_SCAN":
+                                if (bool.TryParse(value, out bool fullScan))
+                                    InitialFullScan = fullScan;
+                                break;
+                            case "SYNCTHING_API_KEY":
+                                SyncthingApiKey = value;
+                                break;
+                        }
+                    }
+                }
+                
+                Log.Info($"app-config-loaded masterFolder={MasterSyncFolder} manifestPath={ManifestPath} logDir={LogDir}");
+            }
+            else
+            {
+                Log.Warn("app-config-file-not-found");
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"app-config-load-error {ex.Message}");
+        }
+    }
+
     private void LoadFromConfigFile()
     {
         try

@@ -91,7 +91,7 @@ public class BotGuardWorker : BackgroundService
                         // Gửi cảnh báo qua Telegram Bot nếu có
                         if (_telegramBot != null)
                         {
-                            await _telegramBot.SendAlertAsync($"🔄 {displayName} đã được khởi động lại thành công", "WARN");
+                            _ = Task.Run(async () => await _telegramBot.SendAlertAsync($"🔄 {displayName} đã được khởi động lại thành công", "WARN"));
                         }
                     }
                     catch (Exception ex)
@@ -102,7 +102,7 @@ public class BotGuardWorker : BackgroundService
                         // Gửi cảnh báo qua Telegram Bot nếu có
                         if (_telegramBot != null)
                         {
-                            await _telegramBot.SendAlertAsync($"❌ Không thể khởi động {displayName}: {ex.Message}", "ERROR");
+                            _ = Task.Run(async () => await _telegramBot.SendAlertAsync($"❌ Không thể khởi động {displayName}: {ex.Message}", "ERROR"));
                         }
                     }
                 }
@@ -151,25 +151,25 @@ public class BotGuardWorker : BackgroundService
                             // Ghi nhận khởi động lại thành công
                             RecordRestart(processKey, now);
                             
-                                                    // Gửi cảnh báo Telegram
-                        SendTelegramAlert(processKey, $"🔄 {displayName} đã được khởi động lại thành công", "WARN");
-                        
-                        // Gửi cảnh báo qua Telegram Bot nếu có
-                        if (_telegramBot != null)
-                        {
-                            await _telegramBot.SendAlertAsync($"🔄 {displayName} đã được khởi động lại thành công", "WARN");
-                        }
+                            // Gửi cảnh báo Telegram
+                            SendTelegramAlert(processKey, $"🔄 {displayName} đã được khởi động lại thành công", "WARN");
+                            
+                            // Gửi cảnh báo qua Telegram Bot nếu có
+                            if (_telegramBot != null)
+                            {
+                                _ = Task.Run(async () => await _telegramBot.SendAlertAsync($"🔄 {displayName} đã được khởi động lại thành công", "WARN"));
+                            }
                         }
                         else
                         {
                             Log.Warn($"syncthing-not-found path={synPath}");
                             SendTelegramAlert(processKey, $"⚠️ Không tìm thấy {displayName} tại {synPath}", "WARN");
                         
-                        // Gửi cảnh báo qua Telegram Bot nếu có
-                        if (_telegramBot != null)
-                        {
-                            await _telegramBot.SendAlertAsync($"⚠️ Không tìm thấy {displayName} tại {synPath}", "WARN");
-                        }
+                            // Gửi cảnh báo qua Telegram Bot nếu có
+                            if (_telegramBot != null)
+                            {
+                                _ = Task.Run(async () => await _telegramBot.SendAlertAsync($"⚠️ Không tìm thấy {displayName} tại {synPath}", "WARN"));
+                            }
                         }
                     }
                     catch (Exception ex)
@@ -180,7 +180,7 @@ public class BotGuardWorker : BackgroundService
                         // Gửi cảnh báo qua Telegram Bot nếu có
                         if (_telegramBot != null)
                         {
-                            await _telegramBot.SendAlertAsync($"❌ Không thể khởi động {displayName}: {ex.Message}", "ERROR");
+                            _ = Task.Run(async () => await _telegramBot.SendAlertAsync($"❌ Không thể khởi động {displayName}: {ex.Message}", "ERROR"));
                         }
                     }
                 }

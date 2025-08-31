@@ -1,0 +1,13 @@
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\bin\Debug\net9.0-windows\AntiFakeXML.Core.deps.json
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\bin\Debug\net9.0-windows\AntiFakeXML.Core.dll
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\bin\Debug\net9.0-windows\AntiFakeXML.Core.pdb
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\AntiFakeXML.Core.csproj.AssemblyReference.cache
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\AntiFakeXML.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\AntiFakeXML.Core.AssemblyInfoInputs.cache
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\AntiFakeXML.Core.AssemblyInfo.cs
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\AntiFakeXML.Core.csproj.CoreCompileInputs.cache
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\AntiFakeXML.Core.sourcelink.json
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\AntiFakeXML.Core.dll
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\refint\AntiFakeXML.Core.dll
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\AntiFakeXML.Core.pdb
+C:\Users\Administrator\Pictures\AntiFakeXML_P1_Project\AntiFakeXML_P1\src\AntiFakeXML.Core\obj\Debug\net9.0-windows\ref\AntiFakeXML.Core.dll

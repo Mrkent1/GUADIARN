@@ -1,11 +1,184 @@
 using System;
 using System.Net;
 using System.Text.RegularExpressions;
+using System.Net.Http;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Collections.Concurrent;
+using System.Threading.Tasks;
 
 namespace AntiFakeXML.Core;
 
+/// <summary>
+/// Response wrapper cho API calls
+/// </summary>
+public class ApiResponse<T>
+{
+    public bool Success { get; set; }
+    public T Result { get; set; } = default!;
+    public string ErrorMessage { get; set; } = "";
+}
+
+/// <summary>
+/// Kết quả geolocation từ API
+/// </summary>
+public class IpGeolocationResult
+{
+    [JsonPropertyName("ip")]
+    public string Ip { get; set; } = "";
+    
+    [JsonPropertyName("city")]
+    public string City { get; set; } = "";
+    
+    [JsonPropertyName("region")]
+    public string Region { get; set; } = "";
+    
+    [JsonPropertyName("country")]
+    public string Country { get; set; } = "";
+    
+    [JsonPropertyName("country_name")]
+    public string CountryName { get; set; } = "";
+    
+    [JsonPropertyName("latitude")]
+    public double Latitude { get; set; }
+    
+    [JsonPropertyName("longitude")]
+    public double Longitude { get; set; }
+    
+    [JsonPropertyName("timezone")]
+    public string Timezone { get; set; } = "";
+    
+    [JsonPropertyName("org")]
+    public string Organization { get; set; } = "";
+    
+    [JsonPropertyName("as")]
+    public string Asn { get; set; } = "";
+    
+    public string GetDisplayLocation()
+    {
+        if (!string.IsNullOrEmpty(City) && !string.IsNullOrEmpty(Region))
+            return $"{City}, {Region}";
+        else if (!string.IsNullOrEmpty(City))
+            return City;
+        else if (!string.IsNullOrEmpty(Region))
+            return Region;
+        else if (!string.IsNullOrEmpty(CountryName))
+            return CountryName;
+        else
+            return "Không xác định";
+    }
+    
+    public string GetFullLocation()
+    {
+        var parts = new List<string>();
+        
+        if (!string.IsNullOrEmpty(City))
+            parts.Add(City);
+        if (!string.IsNullOrEmpty(Region))
+            parts.Add(Region);
+        if (!string.IsNullOrEmpty(CountryName))
+            parts.Add(CountryName);
+            
+        return parts.Count > 0 ? string.Join(", ", parts) : "Không xác định";
+    }
+}
+
 public class IpLocationDetector
 {
+    private readonly HttpClient _httpClient;
+    private readonly ConcurrentDictionary<string, (IpGeolocationResult Result, DateTime Expiry)> _cache;
+    private readonly string _apiUrl;
+    private readonly int _cacheExpiryMinutes;
+    private readonly int _rateLimitDelayMs;
+    
+    public IpLocationDetector(string apiUrl = "http://ip-api.com/json", int cacheExpiryMinutes = 60, int rateLimitDelayMs = 1000)
+    {
+        _httpClient = new HttpClient();
+        _httpClient.Timeout = TimeSpan.FromSeconds(10);
+        _cache = new ConcurrentDictionary<string, (IpGeolocationResult, DateTime)>();
+        _apiUrl = apiUrl;
+        _cacheExpiryMinutes = cacheExpiryMinutes;
+        _rateLimitDelayMs = rateLimitDelayMs;
+    }
+    
+    /// <summary>
+    /// Detect region sử dụng API geolocation thật
+    /// </summary>
+    public async Task<string> DetectRegionAsync(string ipAddress)
+    {
+        if (string.IsNullOrEmpty(ipAddress))
+            return "Không xác định";
+            
+        try
+        {
+            // Kiểm tra cache trước
+            if (_cache.TryGetValue(ipAddress, out var cached) && cached.Expiry > DateTime.Now)
+            {
+                Log.Info($"ip-cache-hit {ipAddress} -> {cached.Result.GetDisplayLocation()}");
+                return cached.Result.GetDisplayLocation();
+            }
+            
+            // Gọi API geolocation
+            var result = await GetGeolocationFromApiAsync(ipAddress);
+            if (result != null && result.Success)
+            {
+                // Lưu vào cache
+                var expiry = DateTime.Now.AddMinutes(_cacheExpiryMinutes);
+                _cache.AddOrUpdate(ipAddress, (result.Result, expiry), (key, old) => (result.Result, expiry));
+                
+                Log.Info($"ip-geolocation-success {ipAddress} -> {result.Result.GetDisplayLocation()}");
+                return result.Result.GetDisplayLocation();
+            }
+            
+            // Fallback về method cũ nếu API không hoạt động
+            Log.Warn($"ip-geolocation-fallback {ipAddress} -> using legacy method");
+            return DetectRegion(ipAddress);
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"ip-geolocation-error {ipAddress} {ex.Message}");
+            // Fallback về method cũ
+            return DetectRegion(ipAddress);
+        }
+    }
+    
+    /// <summary>
+    /// Lấy thông tin geolocation từ API
+    /// </summary>
+    private async Task<ApiResponse<IpGeolocationResult>> GetGeolocationFromApiAsync(string ipAddress)
+    {
+        try
+        {
+            // Rate limiting để tránh spam API
+            await Task.Delay(_rateLimitDelayMs);
+            
+            var url = $"{_apiUrl}/{ipAddress}";
+            var response = await _httpClient.GetAsync(url);
+            
+            if (response.IsSuccessStatusCode)
+            {
+                var json = await response.Content.ReadAsStringAsync();
+                var result = JsonSerializer.Deserialize<IpGeolocationResult>(json);
+                
+                if (result != null)
+                {
+                    return new ApiResponse<IpGeolocationResult> { Success = true, Result = result };
+                }
+            }
+            
+            Log.Warn($"ip-api-failed {ipAddress} status={response.StatusCode}");
+            return new ApiResponse<IpGeolocationResult> { Success = false, ErrorMessage = $"HTTP {response.StatusCode}" };
+        }
+        catch (Exception ex)
+        {
+            Log.Error($"ip-api-error {ipAddress} {ex.Message}");
+            return new ApiResponse<IpGeolocationResult> { Success = false, ErrorMessage = ex.Message };
+        }
+    }
+    
+    /// <summary>
+    /// Detect region sử dụng method cũ (fallback)
+    /// </summary>
     public string DetectRegion(string ipAddress)
     {
         if (string.IsNullOrEmpty(ipAddress))
@@ -227,5 +400,32 @@ public class IpLocationDetector
             "Hải Phòng" => "Thành phố cảng - Công nghiệp",
             _ => "Vùng miền khác"
         };
+    }
+    
+    /// <summary>
+    /// Clear cache
+    /// </summary>
+    public void ClearCache()
+    {
+        _cache.Clear();
+        Log.Info("ip-cache-cleared");
+    }
+    
+    /// <summary>
+    /// Get cache statistics
+    /// </summary>
+    public (int Count, int ExpiredCount) GetCacheStats()
+    {
+        var now = DateTime.Now;
+        var expiredCount = _cache.Values.Count(x => x.Expiry <= now);
+        return (_cache.Count, expiredCount);
+    }
+    
+    /// <summary>
+    /// Dispose resources
+    /// </summary>
+    public void Dispose()
+    {
+        _httpClient?.Dispose();
     }
 }
