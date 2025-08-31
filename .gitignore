@@ -350,3 +350,6 @@ publish/
 *.pdb
 *.runtimeconfig.json
 *.deps.json
+*.zip
+*.msi
+*.cab
