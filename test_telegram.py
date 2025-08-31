@@ -5,7 +5,7 @@ Script test đơn giản cho Telegram bot
 """
 
 import requests
-from config import TELEGRAM_TOKEN, TELEGRAM_GROUP_ID
+from config import TELEGRAM_BOT_TOKEN, TELEGRAM_GROUP_ID
 
 def test_telegram_bot():
     """Test gửi tin nhắn qua Telegram bot"""
@@ -21,7 +21,7 @@ def test_telegram_bot():
 
 🚀 <b>Sẵn sàng nhận thông báo build!</b>"""
         
-        url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendMessage"
+        url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
         data = {
             "chat_id": TELEGRAM_GROUP_ID,
             "text": message,
@@ -47,12 +47,12 @@ if __name__ == "__main__":
     print("🧪 Test Telegram Bot XML Phi Long")
     print("=" * 40)
     
-    if TELEGRAM_TOKEN == "YOUR_BOT_TOKEN":
-        print("❌ Chưa cấu hình TELEGRAM_TOKEN!")
+    if TELEGRAM_BOT_TOKEN == "YOUR_BOT_TOKEN":
+        print("❌ Chưa cấu hình TELEGRAM_BOT_TOKEN!")
     elif TELEGRAM_GROUP_ID == "YOUR_GROUP_ID":
         print("❌ Chưa cấu hình TELEGRAM_GROUP_ID!")
     else:
-        print(f"✅ Token: {TELEGRAM_TOKEN[:20]}...")
+        print(f"✅ Token: {TELEGRAM_BOT_TOKEN[:20]}...")
         print(f"✅ Group ID: {TELEGRAM_GROUP_ID}")
         print("\n🔄 Đang test gửi tin nhắn...")
         test_telegram_bot()

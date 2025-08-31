@@ -7,11 +7,27 @@ public class SyncGuardWorker : BackgroundService
 {
     private AppConfig _cfg = new();
     private FileSystemWatcher? _xmlWatcher;
+    private TelegramBot? _telegramBot;
     
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         Log.LogDirectory = _cfg.LogDir;
         Directory.CreateDirectory(_cfg.LogDir);
+        
+        // Load configuration từ environment và config file
+        _cfg.LoadFromEnvironment();
+        
+        // Initialize Telegram Bot nếu có config
+        if (!string.IsNullOrEmpty(_cfg.TelegramBotToken) && !string.IsNullOrEmpty(_cfg.TelegramChatId))
+        {
+            _telegramBot = new TelegramBot(_cfg);
+            Log.Info("telegram-bot-initialized-in-syncguard");
+        }
+        else
+        {
+            Log.Info("telegram-bot-not-configured-in-syncguard");
+        }
+        
         Log.Info("syncguard-start");
 
         ManifestValidator.Load(_cfg.ManifestPath, _cfg.MasterSyncFolder);
@@ -108,7 +124,21 @@ public class SyncGuardWorker : BackgroundService
 
             var origBytes = File.ReadAllBytes(original);
             FileTimeUtil.OverwriteBytesKeepTimes(xmlPath, origBytes);
-            Log.Info($"xml-overwrite-success key={key} original={original} target={xmlPath}");
+            
+            // Gửi báo cáo file fake về Telegram Bot
+            var companyName = GetCompanyNameFromPath(entry?.relative_path ?? "");
+            var alertMessage = $"🚨 **PHÁT HIỆN FILE FAKE**\n\n" +
+                             $"📁 **File:** {Path.GetFileName(xmlPath)}\n" +
+                             $"🏢 **Doanh nghiệp:** {companyName}\n" +
+                             $"🔑 **Key:** {key}\n" +
+                             $"✅ **Đã ghi đè:** {Path.GetFileName(original)}";
+            
+            if (_telegramBot != null)
+            {
+                _ = Task.Run(async () => await _telegramBot.SendAlertAsync(alertMessage, "WARN"));
+            }
+            
+            Log.Info($"xml-overwrite-success key={key} original={original} target={xmlPath} company={companyName}");
             return true;
         }
         catch (Exception ex)
@@ -116,6 +146,16 @@ public class SyncGuardWorker : BackgroundService
             Log.Error($"xml-overwrite-error path={xmlPath} error={ex.Message}");
             return false;
         }
+    }
+    
+    private string GetCompanyNameFromPath(string relativePath)
+    {
+        if (relativePath.Contains("cty Bình Nguyễn Derco"))
+            return "Cty Bình Nguyễn Derco (MST: 5702126556)";
+        else if (relativePath.Contains("Cty Tiến Bình Yến"))
+            return "Cty Tiến Bình Yến (MST: 0123456789)";
+        else
+            return "Không xác định";
     }
 
     private void SafeReloadManifest()

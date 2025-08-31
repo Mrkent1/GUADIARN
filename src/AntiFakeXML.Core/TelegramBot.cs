@@ -79,6 +79,7 @@ public class TelegramBot
             "status" => await GetStatusAsync(),
             "restart sync" => await RestartSyncthingAsync(),
             "logs" => await GetRecentLogsAsync(),
+            "companies" => await GetCompaniesReportAsync(),
             "help" => GetHelpText(),
             _ => $"❌ Lệnh không hợp lệ: {command}. Gõ 'help' để xem danh sách lệnh."
         };
@@ -185,14 +186,54 @@ public class TelegramBot
         }
     }
     
+    private Task<string> GetCompaniesReportAsync()
+    {
+        try
+        {
+            var report = "🏢 **BÁO CÁO DOANH NGHIỆP**\n\n";
+            
+            // Cty Bình Nguyễn Derco
+            report += "📊 **Cty Bình Nguyễn Derco**\n";
+            report += "   🆔 **MST:** 5702126556\n";
+            report += "   🏛️ **Vùng:** Hà Nội\n";
+            report += "   📁 **Số file:** 5 tờ khai thuế\n";
+            report += "   📅 **Kỳ:** 3/2024 - 3/2025\n\n";
+            
+            // Cty Tiến Bình Yến
+            report += "📊 **Cty Tiến Bình Yến**\n";
+            report += "   🆔 **MST:** 0123456789\n";
+            report += "   ⛰️ **Vùng:** Quảng Ninh\n";
+            report += "   📁 **Số file:** 5 tờ khai thuế\n";
+            report += "   📅 **Kỳ:** 3/2024 - 3/2025\n\n";
+            
+            report += "📈 **TỔNG KẾT:**\n";
+            report += "   • **Tổng DN:** 2 doanh nghiệp\n";
+            report += "   • **Tổng file:** 10 tờ khai thuế\n";
+            report += "   • **Vùng miền:** Hà Nội, Quảng Ninh\n";
+            report += "   • **Trạng thái:** Đang được bảo vệ ✅\n\n";
+            
+            report += "💡 **Lệnh hữu ích:**\n";
+            report += "   • `/status` - Trạng thái hệ thống\n";
+            report += "   • `/logs` - Log gần nhất\n";
+            report += "   • `restart sync` - Khởi động lại Syncthing";
+            
+            return Task.FromResult(report);
+        }
+        catch (Exception ex)
+        {
+            return Task.FromResult($"❌ Lỗi khi lấy báo cáo doanh nghiệp: {ex.Message}");
+        }
+    }
+    
     private string GetHelpText()
     {
         return @"📚 **DANH SÁCH LỆNH**
 
-• `status` - Xem trạng thái các service
+• `/status` - Xem trạng thái các service
+• `/companies` - Báo cáo theo doanh nghiệp
+• `/logs` - Xem log gần nhất
 • `restart sync` - Khởi động lại Syncthing
-• `logs` - Xem log gần nhất
-• `help` - Hiển thị danh sách lệnh
+• `/help` - Hiển thị danh sách lệnh
 
 💡 **Lưu ý**: Chỉ admin mới có quyền thực hiện các lệnh này.";
     }

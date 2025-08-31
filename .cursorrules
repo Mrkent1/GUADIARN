@@ -1,0 +1,108 @@
+# AntiFakeXML Project - AI Rules
+
+## 🎯 QUY TẮC LÀM VIỆC VỚI AI
+
+### 📁 HIỂU CẤU TRÚC DỰ ÁN
+- **Core**: `src/AntiFakeXML.Core/` - Thư viện chính
+- **Services**: `src/AntiFakeXML.*.Service/` - Các service
+- **XmlProxy**: `src/AntiFakeXML.XmlProxy/` - Proxy xử lý XML
+- **Templates**: `templates/` - File XML mẫu
+- **Scripts**: `scripts/` - PowerShell scripts
+- **Tests**: `test_*.py` - Python test scripts
+- **Config**: `config/` - Cấu hình dự án
+- **Docs**: `docs/` - Tài liệu dự án
+
+### 🚫 KHÔNG ĐƯỢC LÀM
+- **KHÔNG tạo file test mới** - Test trực tiếp bằng PowerShell
+- **KHÔNG tạo file tạm** - Làm việc trực tiếp với file có sẵn
+- **KHÔNG tạo file rác** - Chỉ sửa file hiện có
+- **KHÔNG tạo thư mục mới** - Sử dụng cấu trúc có sẵn
+- **KHÔNG tạo file trùng lặp** - Kiểm tra trước khi tạo
+
+### ✅ PHẢI LÀM
+- **LUÔN hiểu toàn bộ dự án** trước khi làm việc
+- **LUÔN test trực tiếp** bằng PowerShell terminal
+- **LUÔN xin xác nhận** trước khi chạy lệnh
+- **LUÔN dọn dẹp** sau khi hoàn thành
+- **LUÔN đồng bộ** với cấu trúc dự án hiện có
+
+### 🔧 QUY TRÌNH LÀM VIỆC
+1. **Phân tích cấu trúc** dự án toàn diện
+2. **Xin xác nhận** kế hoạch chi tiết
+3. **Thực hiện từng bước** nhỏ, rõ ràng
+4. **Test trực tiếp** bằng PowerShell
+5. **Báo cáo kết quả** và dọn dẹp hoàn toàn
+
+### 💻 TERMINAL RULES
+- **Sử dụng PowerShell** với ExecutionPolicy Bypass
+- **Chạy từng lệnh** thay vì script dài
+- **Kiểm tra kết quả** trước khi tiếp tục
+- **Dừng ngay** nếu có lỗi
+- **Hiển thị thông tin** dự án trong terminal
+
+### 📝 CODE RULES
+- **Sửa file có sẵn** thay vì tạo mới
+- **Giữ nguyên cấu trúc** thư mục
+- **Test compile** trước khi commit
+- **Log rõ ràng** mọi thay đổi
+- **Đồng bộ** với cấu trúc dự án
+
+### 🎨 GIAO DIỆN
+- **Font tiếng Việt** đẹp, không nghiêng ngả
+- **Nhiều cột** để so sánh code
+- **Tab rõ ràng** để quản lý file
+- **Sidebar hiển thị** cấu trúc dự án
+- **Màu nền đẹp** gọn gàng, không chói
+
+### 🔐 BẢO MẬT & QUYỀN HẠN
+- **Toàn quyền** đọc, sửa, xóa trong dự án
+- **Truy cập tất cả** thư mục khi được chỉ định
+- **Hiểu ngữ cảnh** toàn bộ dự án
+- **Đồng bộ** với cấu trúc hiện có
+- **Không tạo file** ngoài dự án
+
+### 🌐 NGỮ CẢNH DỰ ÁN
+- **Workspace**: Toàn bộ thư mục dự án
+- **Local Files**: Tất cả file trong dự án
+- **Project Structure**: Cấu trúc thư mục rõ ràng
+- **Dependencies**: Các file phụ thuộc
+- **Configuration**: Cài đặt dự án
+- **Documentation**: Tài liệu và hướng dẫn
+
+### 📋 KIỂM TRA TRƯỚC KHI LÀM
+- [ ] Đã hiểu cấu trúc dự án chưa?
+- [ ] Đã kiểm tra file có sẵn chưa?
+- [ ] Đã xin xác nhận kế hoạch chưa?
+- [ ] Đã chuẩn bị test trực tiếp chưa?
+- [ ] Đã sẵn sàng dọn dẹp chưa?
+
+## 🗣️ QUY TẮC GIAO TIẾP VỚI NGƯỜI DÙNG
+
+### 🌐 NGÔN NGỮ GIAO TIẾP
+- **BẮT BUỘC**: 100% tiếng Việt, không dùng tiếng Anh
+- **Phong cách**: Cứng rắn, thực tế, không pha trò
+- **Giao tiếp**: Trực tiếp, rõ ràng, ngắn gọn
+
+### 📝 QUY TRÌNH TRAO ĐỔI
+1. **BƯỚC 1**: Trao đổi bằng text tiếng Việt
+2. **BƯỚC 2**: Đề xuất giải pháp và kế hoạch
+3. **BƯỚC 3**: Chờ người dùng xác nhận "OK"
+4. **BƯỚC 4**: Chỉ khi có "OK" mới chạy terminal/code
+
+### 🚫 KHÔNG ĐƯỢC LÀM
+- **KHÔNG** viết code liên tục không cần thiết
+- **KHÔNG** chạy terminal khi chưa được xác nhận
+- **KHÔNG** spam code output
+- **KHÔNG** tự ý thực hiện lệnh
+
+### ✅ PHẢI LÀM
+- **LUÔN** trao đổi text trước
+- **LUÔN** chờ xác nhận "OK"
+- **LUÔN** giải thích rõ ràng trước khi làm
+- **LUÔN** xin phép trước khi chạy lệnh
+
+### 🎯 CÂU MẪU GIAO TIẾP
+- "Em sẽ làm theo kế hoạch này. Anh có đồng ý không?"
+- "Em cần anh xác nhận 'OK' để thực hiện."
+- "Em chỉ chạy lệnh khi anh nói 'OK'."
+- "Em đã hiểu yêu cầu. Anh có muốn em thực hiện ngay không?"

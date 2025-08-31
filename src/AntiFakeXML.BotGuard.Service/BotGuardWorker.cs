@@ -248,7 +248,7 @@ public class BotGuardWorker : BackgroundService
         _lastRestartTimes[key] = now;
     }
 
-    private void SendTelegramAlert(string key, string message, string level)
+    private async void SendTelegramAlert(string key, string message, string level)
     {
         try
         {
@@ -268,8 +268,23 @@ public class BotGuardWorker : BackgroundService
             // Gửi cảnh báo Telegram
             if (!string.IsNullOrEmpty(_cfg.TelegramBotToken) && !string.IsNullOrEmpty(_cfg.TelegramChatId))
             {
-                // TODO: Implement Telegram Bot API call
-                Log.Info($"telegram-alert {key} level={level} message={message}");
+                try
+                {
+                    if (_telegramBot != null)
+                    {
+                        await _telegramBot.SendAlertAsync(message, level);
+                        Log.Info($"telegram-alert-sent {key} level={level} message={message}");
+                    }
+                    else
+                    {
+                        Log.Warn("telegram-bot-not-initialized");
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Log.Error($"telegram-bot-send-error {ex.Message}");
+                }
+                
                 _lastTelegramAlerts[key] = now;
             }
             else
